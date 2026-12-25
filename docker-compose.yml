@@ -1,0 +1,15 @@
+name: expletify-frontend-prod
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_REACT_APP_BASE_URL: ${VITE_REACT_APP_BASE_URL:-http://localhost:4000/api/v1/}
+    image: expletify-frontend:prod
+    container_name: expletify_frontend_prod
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:80"
+    networks:
+      - default
